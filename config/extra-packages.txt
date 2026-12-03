@@ -31,6 +31,13 @@ kmod-wireguard
 kmod-tun
 kmod-zram
 kmod-nat46
+kmod-nf-conntrack-netlink
+kmod-nft-compat
+kmod-ip6tables
+kmod-ipt-ipset
+kmod-ipt-core
+kmod-ipt-conntrack-extra
+kmod-ipt-ipopt
 
 # --- IPv4/IPv6 transition (464XLAT) ---
 464xlat
