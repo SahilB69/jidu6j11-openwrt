@@ -38,6 +38,7 @@ kmod-ipt-ipset
 kmod-ipt-core
 kmod-ipt-conntrack-extra
 kmod-ipt-ipopt
+miniupnpd-nftables
 
 # --- IPv4/IPv6 transition (464XLAT) ---
 464xlat
@@ -74,3 +75,4 @@ ip-full
 zram-swap
 tcpdump-mini
 usteer
+luci-app-upnp
