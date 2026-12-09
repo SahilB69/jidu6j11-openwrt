@@ -9,6 +9,7 @@ blkid
 fdisk
 dosfstools
 usbutils
+kmod-fs-ksmbd
 
 # --- Filesystems and charset support for USB drives ---
 kmod-fs-ext4
