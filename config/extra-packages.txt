@@ -41,6 +41,10 @@ kmod-ipt-conntrack-extra
 kmod-ipt-ipopt
 miniupnpd-nftables
 
+# --- Mesh routing (batman-adv) ---
+kmod-batman-adv
+batctl-full
+
 # --- IPv4/IPv6 transition (464XLAT) ---
 464xlat
 luci-proto-ipv6
