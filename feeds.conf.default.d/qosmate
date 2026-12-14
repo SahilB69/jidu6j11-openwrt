@@ -1,0 +1,2 @@
+src-git qosmate https://github.com/hudra0/qosmate.git;main
+src-git qosmate_luci https://github.com/hudra0/luci-app-qosmate.git;main

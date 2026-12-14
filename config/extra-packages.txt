@@ -56,7 +56,6 @@ kmod-sched-cake             # CAKE shaper
 kmod-ifb                    # IFB device so CAKE can shape WAN ingress (download)
 tc-tiny                     # tc binary; enough for sqm-scripts (no bpf/xtables), smallest tc variant
 sqm-scripts                 # SQM framework (/etc/config/sqm, init script, hotplug)
-luci-app-sqm                # LuCI page: Network > SQM QoS
 kmod-sched
 kmod-sched-ctinfo
 kmod-ifb
@@ -66,6 +65,11 @@ kmod-nft-nat
 kmod-nft-connlimit
 kmod-nft-core
 tc-full
+
+# --- QoSmate ---
+qosmate                     # QoSmate traffic management
+luci-app-qosmate            # LuCI QoSmate interface
+
 jq
 dnsmasq-full
 dnsproxy
