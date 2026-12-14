@@ -68,6 +68,7 @@ kmod-nft-core
 tc-full
 jq
 dnsmasq-full
+dnsproxy
 
 
 # --- Wi-Fi security (FEAT-2) ---
