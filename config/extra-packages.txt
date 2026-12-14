@@ -10,6 +10,9 @@ fdisk
 dosfstools
 usbutils
 kmod-fs-ksmbd
+kmod-nat46
+kmod-tun
+
 
 # --- Filesystems and charset support for USB drives ---
 kmod-fs-ext4
@@ -26,6 +29,7 @@ kmod-usb-net-rndis
 kmod-usb-net-rtl8152
 kmod-usb-net-asix-ax88179
 kmod-usb-net-ipheth
+kmod-usb-net-cdc-ncm
 
 # --- Network kmods ---
 kmod-wireguard
@@ -40,10 +44,7 @@ kmod-ipt-core
 kmod-ipt-conntrack-extra
 kmod-ipt-ipopt
 miniupnpd-nftables
-
-# --- Mesh routing (batman-adv) ---
-kmod-batman-adv
-batctl-full
+kmod-jool-netfilter
 
 # --- Certificates (luci and luci-ssl are in base.diffconfig) ---
 ca-bundle
@@ -56,6 +57,17 @@ kmod-ifb                    # IFB device so CAKE can shape WAN ingress (download
 tc-tiny                     # tc binary; enough for sqm-scripts (no bpf/xtables), smallest tc variant
 sqm-scripts                 # SQM framework (/etc/config/sqm, init script, hotplug)
 luci-app-sqm                # LuCI page: Network > SQM QoS
+kmod-sched
+kmod-sched-ctinfo
+kmod-ifb
+kmod-netem
+kmod-sched-red
+kmod-nft-nat
+kmod-nft-connlimit
+kmod-nft-core
+tc-full
+jq
+dnsmasq-full
 
 
 # --- Wi-Fi security (FEAT-2) ---
@@ -66,7 +78,7 @@ luci-app-sqm                # LuCI page: Network > SQM QoS
 wpad-mbedtls
 
 # --- Tools ---
-htop
+btop
 nano
 curl
 iperf3
@@ -74,4 +86,5 @@ ethtool
 ip-full
 zram-swap
 tcpdump-mini
-luci-app-upnp
+luci-app-ttyd
+luci-app-adblock
