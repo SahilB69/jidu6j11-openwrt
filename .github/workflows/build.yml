@@ -19,8 +19,8 @@ env:
   PR_NUMBER: "26498" # upstream PR with the device support; set to "" once merged
   TARGET: qualcommbe
   SUBTARGET: ipq95xx
-  SKUS: "6111 6411 6611 6711 6811 6911"
-  EXPECTED_DEVICES: "6" # prepare.sh fails if .config does not enable exactly this many profiles
+  SKUS: "6811"
+  EXPECTED_DEVICES: "1" # prepare.sh fails if .config does not enable exactly this many profiles
   KEEP_RELEASES: "7"
 
 jobs:
@@ -65,7 +65,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [standard, minimal]
+        variant: [standard]
 
     steps:
     - name: Checkout Code
@@ -183,17 +183,6 @@ jobs:
         find "$d" -maxdepth 1 -type f \
           \( -name '*sysupgrade*' -o -name '*initramfs*' \) \
           -exec cp {} out/ \;
-        if [ "${{ matrix.variant }}" = "minimal" ]; then
-          for f in out/*; do
-            base="$(basename "$f")"
-            case "$base" in
-              *-squashfs-sysupgrade*) new="${base/-squashfs-sysupgrade/-minimal-squashfs-sysupgrade}" ;;
-              *-initramfs-uImage*)    new="${base/-initramfs-uImage/-minimal-initramfs-uImage}" ;;
-              *) continue ;;
-            esac
-            mv "$f" "out/$new"
-          done
-        fi
         ls -lh out
 
     - name: Upload images

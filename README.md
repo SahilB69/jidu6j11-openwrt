@@ -3,7 +3,7 @@
 [![Build](https://github.com/SahilB69/jidu6j11-openwrt/actions/workflows/build.yml/badge.svg)](https://github.com/SahilB69/jidu6j11-openwrt/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/SahilB69/jidu6j11-openwrt?label=latest%20snapshot)](https://github.com/SahilB69/jidu6j11-openwrt/releases/latest)
 
-Unofficial daily OpenWrt snapshot builds for the Jio Router AX6000 (JIDU6J11, IPQ9554), covering all six SKUs. Each build adds the device support that isn't in official OpenWrt yet, a few extra patches, and a set of useful packages.
+Unofficial daily OpenWrt snapshot builds for the Jio Router AX6000 (JIDU6J11, IPQ9554). The repository supports all six SKUs, while current snapshots build only SKU 6811. Each build adds the device support that isn't in official OpenWrt yet, a few extra patches, and a set of useful packages.
 
 > **Unofficial build.** Not affiliated with Jio or the OpenWrt project. Snapshots are development builds and can break. Flashing firmware can brick your device, so use these images at your own risk.
 
@@ -30,11 +30,10 @@ These differences affect Wi-Fi range and thermals, so keep them in mind when com
 
 ## Downloads
 
-Builds are published on the [Releases page](https://github.com/SahilB69/jidu6j11-openwrt/releases) as `snapshot-YYYYMMDD`. The last 7 daily releases are kept, and older ones are deleted automatically. Each release contains two variants across all six SKUs:
+Builds are published on the [Releases page](https://github.com/SahilB69/jidu6j11-openwrt/releases) as `snapshot-YYYYMMDD`. The last 7 daily releases are kept, and older ones are deleted automatically. Releases contain the standard image for SKU 6811 only:
 
-- **Standard (`*-jidu<sku>-squashfs-sysupgrade.bin`):** includes [`config/extra-packages.txt`](config/extra-packages.txt) (USB storage/filesystems, USB tethering, WireGuard, SQM, `wpad-mbedtls`, tools).
-- **Minimal (`*-jidu<sku>-minimal-squashfs-sysupgrade.bin`):** [`config/base.diffconfig`](config/base.diffconfig) only (base OpenWrt + LuCI + `luci-ssl` + `ath11k` memory/ring patches, no extra packages).
-- **`initramfs-uImage.itb`**, an image that boots from RAM (both standard and minimal). Use it for a first install or for recovery.
+- **Standard (`*-jidu6811-squashfs-sysupgrade.bin`):** includes [`config/extra-packages.txt`](config/extra-packages.txt) (USB storage/filesystems, USB tethering, WireGuard, SQM, `wpad-mbedtls`, tools).
+- **`initramfs-uImage.itb`**, an image that boots from RAM. Use it for a first install or for recovery.
 - **`sha256sums`**, for checking that a download is intact.
 
 GitHub also adds a "Source code" archive to every release. It only holds this repo's files (configs, scripts, patches), not OpenWrt itself.
@@ -57,7 +56,7 @@ GitHub also adds a "Source code" archive to every release. It only holds this re
 
 - The workflow ([`.github/workflows/build.yml`](.github/workflows/build.yml)) runs daily at 02:00 IST (20:30 UTC) and can also be started by hand from the Actions tab. Tick "Build even if nothing changed" to force a build.
 - It first checks whether anything changed: the OpenWrt `main` commit, the device-support PR, or files in this repo. If not, it skips the build, so you only get a new release when there is something new.
-- All six SKUs are built in a single run and published together.
+- Only the 6811 SKU's standard variant is built and published.
 - Downloads and compiler output are cached between runs to keep builds fast.
 
 ## Repository layout
@@ -65,7 +64,7 @@ GitHub also adds a "Source code" archive to every release. It only holds this re
 ```
 .github/workflows/build.yml          daily build and release workflow
 config/
-  base.diffconfig                    target and the six device profiles
+  base.diffconfig                    target and the 6811 device profile
   extra-packages.txt                 extra packages, one per line
 patches/
   openwrt/                           patches for the OpenWrt tree (applied with git am)

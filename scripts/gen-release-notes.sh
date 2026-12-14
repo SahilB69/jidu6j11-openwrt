@@ -48,7 +48,6 @@ Unofficial OpenWrt snapshot builds for the Jio Router AX6000 (JIDU6J11). Not aff
 EOF
 
 print_table "Standard" "*-jidu{sku}-squashfs-sysupgrade*"
-print_table "Minimal (base + LuCI, no extra packages)" "*-jidu{sku}-minimal-squashfs-sysupgrade*"
 
 cat <<EOF
 
