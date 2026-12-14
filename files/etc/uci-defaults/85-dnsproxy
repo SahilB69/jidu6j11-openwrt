@@ -1,0 +1,24 @@
+#!/bin/sh
+
+# Configure only the untouched package defaults; don't overwrite a user's setup.
+[ "$(uci -q get dnsproxy.global.enabled)" = "0" ] || exit 0
+[ "$(uci -q get dnsproxy.servers.upstream)" = "tls://1.1.1.1" ] || exit 0
+[ "$(uci -q get dnsproxy.servers.fallback)" = "tls://9.9.9.9" ] || exit 0
+
+uci set dnsproxy.global.enabled='1'
+uci set dnsproxy.global.http3='1'
+uci -q delete dnsproxy.servers.upstream
+uci add_list dnsproxy.servers.upstream='h3://freedns.controld.com/uncensored'
+uci -q delete dnsproxy.servers.fallback
+uci add_list dnsproxy.servers.fallback='h3://cloudflare-dns.com/dns-query'
+uci commit dnsproxy
+/etc/init.d/dnsproxy enable
+
+# Keep dnsmasq as the LAN-facing resolver and send its upstream queries to dnsproxy.
+[ -z "$(uci -q get dhcp.@dnsmasq[0].server)" ] || exit 0
+[ "$(uci -q get dhcp.@dnsmasq[0].noresolv)" != "1" ] || exit 0
+uci set dhcp.@dnsmasq[0].noresolv='1'
+uci add_list dhcp.@dnsmasq[0].server='127.0.0.1#5353'
+uci commit dhcp
+
+exit 0
