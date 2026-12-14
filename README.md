@@ -32,7 +32,7 @@ These differences affect Wi-Fi range and thermals, so keep them in mind when com
 
 Builds are published on the [Releases page](https://github.com/SahilB69/jidu6j11-openwrt/releases) as `snapshot-YYYYMMDD`. The last 7 daily releases are kept, and older ones are deleted automatically. Releases contain the standard image for SKU 6811 only:
 
-- **Standard (`*-jidu6811-squashfs-sysupgrade.bin`):** includes [`config/extra-packages.txt`](config/extra-packages.txt) (USB storage/filesystems, USB tethering, WireGuard, SQM, `wpad-mbedtls`, tools).
+- **Standard (`*-jidu6811-squashfs-sysupgrade.bin`):** includes [`config/extra-packages.txt`](config/extra-packages.txt) (USB storage/filesystems, USB tethering, WireGuard, SQM/QoSmate, DNSProxy, `wpad-mbedtls`, tools).
 - **`initramfs-uImage.itb`**, an image that boots from RAM. Use it for a first install or for recovery.
 - **`sha256sums`**, for checking that a download is intact.
 
