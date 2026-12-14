@@ -68,12 +68,10 @@ kmod-nft-core
 tc-full
 jq
 dnsmasq-full
+dnsproxy
 
 
 # --- Wi-Fi security (FEAT-2) ---
-# Full mbedTLS wpad replaces the target default wpad-basic-mbedtls. Same TLS
-# library (no new libs). Adds 802.11v (WNM/BSS transition), WPA2/3-Enterprise
-# (EAP/RADIUS), 802.11s mesh, DPP. Basic already has WPA3-SAE, OWE, 11r, 11w, 11k.
 -wpad-basic-mbedtls
 wpad-mbedtls
 
