@@ -20,24 +20,30 @@ upstream_date="${UPSTREAM_DATE:-$(git -C "$ROOT/openwrt" log -1 --format=%cs "$U
 
 print_table() {
   local title="$1"
-  local pattern="$2"
+  local sys_pattern="$2"
+  local init_pattern="$3"
   cat <<EOF
 
 ### $title
 
-| SKU | UART | Sysupgrade image | Size |
-|-----|------|------------------|------|
+| SKU | UART | Sysupgrade | Initramfs |
+|-----|------|------------|-----------|
 EOF
   for sku in $SKUS; do
-    local f
-    f="$(find "$OUT" -maxdepth 1 -name "${pattern/\{sku\}/$sku}" | head -n1)"
-    if [ -n "$f" ]; then
-      local size
-      size="$(du -h "$f" | cut -f1)"
-      echo "| $sku | ${UART[$sku]:-?} | \`$(basename "$f")\` | $size |"
+    local sys_f init_f sys_cell init_cell
+    sys_f="$(find "$OUT" -maxdepth 1 -name "${sys_pattern/\{sku\}/$sku}" | head -n1)"
+    init_f="$(find "$OUT" -maxdepth 1 -name "${init_pattern/\{sku\}/$sku}" | head -n1)"
+    if [ -n "$sys_f" ]; then
+      sys_cell="\`$(basename "$sys_f")\` ($(du -h "$sys_f" | cut -f1))"
     else
-      echo "| $sku | ${UART[$sku]:-?} | _missing_ | - |"
+      sys_cell="_missing_"
     fi
+    if [ -n "$init_f" ]; then
+      init_cell="\`$(basename "$init_f")\` ($(du -h "$init_f" | cut -f1))"
+    else
+      init_cell="_missing_"
+    fi
+    echo "| $sku | ${UART[$sku]:-?} | $sys_cell | $init_cell |"
   done
 }
 
@@ -47,8 +53,8 @@ Unofficial OpenWrt snapshot builds for the Jio Router AX6000 (JIDU6J11). Not aff
 > **Check your SKU before flashing.** Images are SKU-specific (wifi calibration and UART voltage differ). Flashing the wrong one can break wifi.
 EOF
 
-print_table "Standard" "*-jidu{sku}-squashfs-sysupgrade*"
-print_table "Minimal (base + LuCI, no extra packages)" "*-jidu{sku}-minimal-squashfs-sysupgrade*"
+print_table "Standard" "*-jidu{sku}-squashfs-sysupgrade*" "*-jidu{sku}-initramfs-uImage*"
+print_table "Minimal (base + LuCI, no extra packages)" "*-jidu{sku}-minimal-squashfs-sysupgrade*" "*-jidu{sku}-minimal-initramfs-uImage*"
 
 cat <<EOF
 
