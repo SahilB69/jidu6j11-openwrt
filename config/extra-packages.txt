@@ -31,7 +31,6 @@ kmod-usb-net-ipheth
 kmod-wireguard
 kmod-tun
 kmod-zram
-kmod-nat46
 kmod-nf-conntrack-netlink
 kmod-nft-compat
 kmod-ip6tables
