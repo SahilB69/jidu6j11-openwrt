@@ -13,9 +13,6 @@ CONFIG_TARGET_DEVICE_qualcommbe_ipq95xx_DEVICE_jiorouter_ax6000-jidu6711=y
 CONFIG_TARGET_DEVICE_qualcommbe_ipq95xx_DEVICE_jiorouter_ax6000-jidu6811=y
 CONFIG_TARGET_DEVICE_qualcommbe_ipq95xx_DEVICE_jiorouter_ax6000-jidu6911=y
 
-# Compress initramfs (qualcommbe defaults to none)
-CONFIG_TARGET_INITRAMFS_COMPRESSION_ZSTD=y
-
 # Common packages baked into every image
 CONFIG_PACKAGE_luci=y
 CONFIG_PACKAGE_luci-ssl=y
