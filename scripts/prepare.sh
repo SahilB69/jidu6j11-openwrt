@@ -100,7 +100,8 @@ echo "::endgroup::"
 
 
 if [ -d "$ROOT/files" ]; then
-  cp -r "$ROOT/files" files
+  mkdir -p files
+  cp -a "$ROOT/files/." files/
 fi
 
 echo "::group::Config"
