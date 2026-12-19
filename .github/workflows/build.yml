@@ -29,6 +29,7 @@ jobs:
     outputs:
       build: ${{ steps.check.outputs.build }}
       hash: ${{ steps.check.outputs.hash }}
+      tag: ${{ steps.check.outputs.tag }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -56,6 +57,7 @@ jobs:
             echo "build=false" >> "$GITHUB_OUTPUT"
           fi
           echo "hash=$hash" >> "$GITHUB_OUTPUT"
+          echo "tag=snapshot-$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
 
   build:
     needs: check
@@ -96,6 +98,7 @@ jobs:
     - name: Prepare tree
       env:
         VARIANT: ${{ matrix.variant }}
+        KMODS_URL: https://sahilb69.github.io/jidu6j11-openwrt/kmods/${{ needs.check.outputs.tag }}-${{ matrix.variant }}/packages.adb
       run: bash scripts/prepare.sh
 
     - name: Download sources
@@ -183,9 +186,6 @@ jobs:
         find "$d" -maxdepth 1 -type f \
           \( -name '*sysupgrade*' -o -name '*initramfs*' \) \
           -exec cp {} out/ \;
-        if [ "${{ matrix.variant }}" = "standard" ] && [ -d "$d/packages" ]; then
-          tar -C "$d/packages" -czf "out/openwrt-${TARGET}-${SUBTARGET}-kmods.tar.gz" .
-        fi
         if [ "${{ matrix.variant }}" = "minimal" ]; then
           for f in out/*; do
             base="$(basename "$f")"
@@ -204,6 +204,13 @@ jobs:
       with:
         name: images-${{ matrix.variant }}
         path: out/*
+        retention-days: 1
+
+    - name: Upload kmods
+      uses: actions/upload-artifact@v4
+      with:
+        name: kmods-${{ matrix.variant }}
+        path: openwrt/bin/targets/${{ env.TARGET }}/${{ env.SUBTARGET }}/packages/*
         retention-days: 1
 
     - name: Upload build metadata
@@ -229,23 +236,61 @@ jobs:
         path: out
         merge-multiple: true
 
+    - name: Download kmods
+      uses: actions/download-artifact@v4
+      with:
+        pattern: kmods-*
+        path: kmods_stage
+
     - name: Download build metadata
       uses: actions/download-artifact@v4
       with:
         name: build-info
         path: .
 
+    - name: Publish kmods feed to gh-pages
+      env:
+        TAG: ${{ needs.check.outputs.tag }}
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+
+        if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+          git fetch --depth 1 origin gh-pages
+          git checkout -B gh-pages origin/gh-pages
+        else
+          git checkout --orphan gh-pages
+          git rm -rf . >/dev/null 2>&1 || true
+          touch .nojekyll
+        fi
+
+        mkdir -p kmods
+        for v in standard minimal; do
+          rm -rf "kmods/${TAG}-${v}"
+          mkdir -p "kmods/${TAG}-${v}"
+          cp -r "kmods_stage/kmods-${v}/." "kmods/${TAG}-${v}/"
+        done
+
+        ls -1d kmods/snapshot-* 2>/dev/null | sort -r | tail -n +"$((KEEP_RELEASES * 2 + 1))" | xargs -r rm -rf
+
+        git add .nojekyll kmods
+        if ! git diff --cached --quiet; then
+          git commit -m "Publish kmods for ${TAG}"
+          git push origin gh-pages
+        fi
+        git checkout -f "${GITHUB_SHA}"
+
     - name: Publish release
       env:
         GH_TOKEN: ${{ github.token }}
         HASH: ${{ needs.check.outputs.hash }}
+        TAG: ${{ needs.check.outputs.tag }}
       run: |
         bash scripts/gen-release-notes.sh out > release-notes.md
         (cd out && sha256sum * > sha256sums)
 
-        tag="snapshot-$(date -u +%Y%m%d)"
-        gh release delete "$tag" --yes --cleanup-tag 2>/dev/null || true
-        gh release create "$tag" out/* \
+        gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+        gh release create "$TAG" out/* \
           --title "Snapshot $(date -u +%Y-%m-%d)" \
           --notes-file release-notes.md
 

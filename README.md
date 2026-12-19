@@ -35,7 +35,6 @@ Builds are published on the [Releases page](https://github.com/SahilB69/jidu6j11
 - **Standard (`*-jidu<sku>-squashfs-sysupgrade.bin`):** includes [`config/extra-packages.txt`](config/extra-packages.txt) (USB storage/filesystems, USB tethering, WireGuard, SQM, `wpad-mbedtls`, tools).
 - **Minimal (`*-jidu<sku>-minimal-squashfs-sysupgrade.bin`):** [`config/base.diffconfig`](config/base.diffconfig) only (base OpenWrt + LuCI + `luci-ssl` + `ath11k` memory/ring patches, no extra packages).
 - **`initramfs-uImage.itb`**, an image that boots from RAM (both standard and minimal). Use it for a first install or for recovery.
-- **`openwrt-qualcommbe-ipq95xx-kmods.tar.gz`**, all compiled `kmod-*.apk` packages + `packages.adb` index matching that snapshot's kernel `vermagic` (extract on the router and install with `apk add --allow-untrusted`).
 - **`sha256sums`**, for checking that a download is intact.
 
 GitHub also adds a "Source code" archive to every release. It only holds this repo's files (configs, scripts, patches), not OpenWrt itself.
@@ -53,7 +52,7 @@ GitHub also adds a "Source code" archive to every release. It only holds this re
 - **Custom Wi-Fi board data and driver patches.** Modded board files in `bdf/` (copied into `ipq-wifi`) provide customized regulatory/TX-power calibration, and `patches/ath11k/` adds `ath11k` memory/ring patches (`957`–`959`), non-DFS 5 GHz (`960`), and 2.4 GHz channels 12–13 (`961`) to `mac80211`.
 - **Upstream kernel & Ethernet fixes.** Includes Cortex-A73 erratum 858921 workaround ([PR #27102](https://github.com/openwrt/openwrt/pull/27102)) in `patches/openwrt/`, plus EDMA NAPI budget ([PR #25405](https://github.com/openwrt/openwrt/pull/25405)) and Tx queue race fixes ([PR #27227](https://github.com/openwrt/openwrt/pull/27227)) in `tree/`.
 - **Wi-Fi enabled by default.** `uci-defaults` and `ieee80211` hotplug scripts (`files/`) enable default radios on first boot (including late-probing `ath11k` radios) without overwriting user settings on `sysupgrade`.
-- **Extra packages.** USB storage and network support, common filesystems, VPN and traffic-shaping tools, a few LuCI apps and handy command-line tools are built into the image. The current list is in [`config/extra-packages.txt`](config/extra-packages.txt). Kernel modules that aren't in the image can't be installed later, because there is no package feed for these builds yet.
+- **Extra packages & out-of-the-box `kmods`.** USB storage and network support, common filesystems, VPN and traffic-shaping tools, a few LuCI apps and handy command-line tools are built into the standard image (`config/extra-packages.txt`). All compiled `kmod-*.apk` packages are also published to GitHub Pages (`kmods/<snapshot>-<variant>/`) and pre-configured in `/etc/apk/repositories.d/kmods.list`, so `apk update && apk add kmod-...` works out of the box on both Standard and Minimal.
 
 ## How the builds work
 
