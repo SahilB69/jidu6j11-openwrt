@@ -49,8 +49,9 @@ GitHub also adds a "Source code" archive to every release. It only holds this re
 ## What's included
 
 - **OpenWrt `main` with device support merged in.** The Jio AX6000 isn't in official snapshots yet, so each build merges [PR #26498](https://github.com/openwrt/openwrt/pull/26498) on top of the current `main`. This goes away once the PR is merged upstream.
-- **Custom Wi-Fi board data and driver patches.** Modded board files in `bdf/` (copied into `ipq-wifi`) provide customized regulatory/TX-power calibration, and `ath11k` memory/ring patches in `patches/ath11k/` are added to the `mac80211` package while awaiting upstream merge.
-- **Wi-Fi enabled by default.** A `uci-defaults` script automatically enables all configured Wi-Fi radios and interfaces on first boot.
+- **Custom Wi-Fi board data and driver patches.** Modded board files in `bdf/` (copied into `ipq-wifi`) provide customized regulatory/TX-power calibration, and `patches/ath11k/` adds `ath11k` memory/ring patches (`957`–`959`), non-DFS 5 GHz (`960`), and 2.4 GHz channels 12–13 (`961`) to `mac80211`.
+- **Upstream kernel & Ethernet fixes.** Includes Cortex-A73 erratum 858921 workaround ([PR #27102](https://github.com/openwrt/openwrt/pull/27102)) in `patches/openwrt/`, plus EDMA NAPI budget ([PR #25405](https://github.com/openwrt/openwrt/pull/25405)) and Tx queue race fixes ([PR #27227](https://github.com/openwrt/openwrt/pull/27227)) in `tree/`.
+- **Wi-Fi enabled by default.** `uci-defaults` and `ieee80211` hotplug scripts (`files/`) enable default radios on first boot (including late-probing `ath11k` radios) without overwriting user settings on `sysupgrade`.
 - **Extra packages.** USB storage and network support, common filesystems, VPN and traffic-shaping tools, a few LuCI apps and handy command-line tools are built into the image. The current list is in [`config/extra-packages.txt`](config/extra-packages.txt). Kernel modules that aren't in the image can't be installed later, because there is no package feed for these builds yet.
 
 ## How the builds work
@@ -71,6 +72,7 @@ patches/
   openwrt/                           patches for the OpenWrt tree (applied with git am)
   packages/                          patches for packages from the packages feed
   ath11k/                            copied into package/kernel/mac80211/patches/ath11k
+tree/                                mirrored into the OpenWrt root (kernel patches)
 bdf/                                 board files, copied into package/firmware/ipq-wifi/src
 files/                               files added to the root filesystem
 feeds.conf.default.d/                extra package feeds
