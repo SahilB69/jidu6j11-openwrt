@@ -35,6 +35,7 @@ Builds are published on the [Releases page](https://github.com/SahilB69/jidu6j11
 - **Standard (`*-jidu<sku>-squashfs-sysupgrade.bin`):** includes [`config/extra-packages.txt`](config/extra-packages.txt) (USB storage/filesystems, USB tethering, WireGuard, SQM, `wpad-mbedtls`, tools).
 - **Minimal (`*-jidu<sku>-minimal-squashfs-sysupgrade.bin`):** [`config/base.diffconfig`](config/base.diffconfig) only (base OpenWrt + LuCI + `luci-ssl` + `ath11k` memory/ring patches, no extra packages).
 - **`initramfs-uImage.itb`**, an image that boots from RAM (both standard and minimal). Use it for a first install or for recovery.
+- **`openwrt-qualcommbe-ipq95xx-kmods.tar.gz`**, all compiled `kmod-*.apk` packages + `packages.adb` index matching that snapshot's kernel `vermagic` (extract on the router and install with `apk add --allow-untrusted`).
 - **`sha256sums`**, for checking that a download is intact.
 
 GitHub also adds a "Source code" archive to every release. It only holds this repo's files (configs, scripts, patches), not OpenWrt itself.

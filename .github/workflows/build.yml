@@ -183,6 +183,9 @@ jobs:
         find "$d" -maxdepth 1 -type f \
           \( -name '*sysupgrade*' -o -name '*initramfs*' \) \
           -exec cp {} out/ \;
+        if [ "${{ matrix.variant }}" = "standard" ] && [ -d "$d/packages" ]; then
+          tar -C "$d/packages" -czf "out/openwrt-${TARGET}-${SUBTARGET}-kmods.tar.gz" .
+        fi
         if [ "${{ matrix.variant }}" = "minimal" ]; then
           for f in out/*; do
             base="$(basename "$f")"
