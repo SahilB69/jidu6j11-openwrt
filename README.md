@@ -32,8 +32,8 @@ These differences affect Wi-Fi range and thermals, so keep them in mind when com
 
 Builds are published on the [Releases page](https://github.com/SahilB69/jidu6j11-openwrt/releases) as `snapshot-YYYYMMDD`. The last 7 daily releases are kept, and older ones are deleted automatically. Each release contains two variants across all six SKUs:
 
-- **Standard (`*-jidu<sku>-squashfs-sysupgrade.bin`):** includes [`config/extra-packages.txt`](config/extra-packages.txt) (USB storage/filesystems, USB tethering, WireGuard, SQM, `wpad-mbedtls`, tools).
-- **Minimal (`*-jidu<sku>-minimal-squashfs-sysupgrade.bin`):** [`config/base.diffconfig`](config/base.diffconfig) only (base OpenWrt + LuCI + `luci-ssl` + `ath11k` memory/ring patches, no extra packages).
+- **Standard (`*-jidu<sku>-squashfs-sysupgrade.bin`):** includes [`config/extra-packages.txt`](config/extra-packages.txt) (USB storage/filesystems, USB tethering, WireGuard, SQM, `wpad-mbedtls`, tools) baked into the image so they persist across `sysupgrade`.
+- **Minimal (`*-jidu<sku>-minimal-squashfs-sysupgrade.bin`):** [`config/base.diffconfig`](config/base.diffconfig) only (base OpenWrt + LuCI + `luci-ssl` + `ath11k` memory/ring patches). Install extra packages and `kmod-*` modules on demand with `apk update && apk add ...` (matching `kmods` are kept on GitHub Pages for `7` days).
 - **`initramfs-uImage.itb`**, an image that boots from RAM (both standard and minimal). Use it for a first install or for recovery.
 - **`sha256sums`**, for checking that a download is intact.
 
