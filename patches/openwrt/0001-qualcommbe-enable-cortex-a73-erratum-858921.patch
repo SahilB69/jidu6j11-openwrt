@@ -1,0 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: WuSiYu <wu@siyu.dev>
+Date: Thu, 18 Dec 2026 00:00:00 +0000
+Subject: [PATCH] qualcommbe: enable Cortex-A73 erratum 858921 workaround
+
+Backport from openwrt/openwrt#27102.
+---
+diff --git a/target/linux/qualcommbe/config-6.18 b/target/linux/qualcommbe/config-6.18
+index 5fb451c90b..986e7bd95d 100644
+--- a/target/linux/qualcommbe/config-6.18
++++ b/target/linux/qualcommbe/config-6.18
+@@ -641,3 +641,4 @@ CONFIG_ZONE_DMA32=y
+ CONFIG_ZSTD_COMMON=y
+ CONFIG_ZSTD_COMPRESS=y
+ CONFIG_ZSTD_DECOMPRESS=y
++CONFIG_ARM64_ERRATUM_858921=y
+-- 
+2.43.0
