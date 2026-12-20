@@ -2,7 +2,7 @@
   "version": 2,
   "architecture": "aarch64_cortex-a53",
   "packages": {
-    "base-files": "1737~03e16606c9",
+    "base-files": "1737~571bfe7348",
     "block-mount": "2026.11.28~b5f65a44-r1",
     "dropbear": "2026.95-r2",
     "fstools": "2026.11.28~b5f65a44-r1",
@@ -22,6 +22,7 @@
     "kmod-9pvirtio": "6.18.68-r1",
     "kmod-ac97": "6.18.68-r1",
     "kmod-alx": "6.18.68-r1",
+    "kmod-amneziawg": "6.18.68.3.1.20260906-r1",
     "kmod-aoe": "6.18.68-r1",
     "kmod-appletalk": "6.18.68-r1",
     "kmod-ar5523": "6.18.68.7.2-r22",

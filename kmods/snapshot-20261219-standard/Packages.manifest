@@ -1,5 +1,5 @@
 Package: base-files
-Version: 1737~03e16606c9
+Version: 1737~571bfe7348
 Depends: busybox, fstools, fwtool, jsonfilter, libc, netifd, openwrt-keyring, procd, procd-seccomp, ubi-utils, ucode, ucode-mod-digest, ucode-mod-fs, usign
 Provides: base-files-any
 Source: feeds/base/base-files
@@ -227,6 +227,18 @@ CPE-ID: cpe:/o:linux:linux_kernel
 Architecture: aarch64_cortex-a53
 Installed-Size: 60947
 Description: Qualcomm Atheros AR816x/AR817x PCI-E Ethernet Network Driver
+
+Package: kmod-amneziawg
+Version: 6.18.68.3.1.20260906-r1
+Depends: kernel=6.18.68~af63cd4bc275592d975c13cbce91f00c-r1, kmod-crypto-lib-chacha20poly1305, kmod-crypto-lib-curve25519, kmod-udptunnel4, kmod-udptunnel6
+Provides: kmod-amneziawg-any
+Source: feeds/packages/net/amneziawg
+License: GPL-2.0-only
+Section: kernel
+Maintainer: Karen Khachatryan <karen0734@gmail.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 118397
+Description: AmneziaWG is a WireGuard-derived VPN protocol with configurable traffic obfuscation. This package provides the AmneziaWG Linux kernel module.
 
 Package: kmod-aoe
 Version: 6.18.68-r1
