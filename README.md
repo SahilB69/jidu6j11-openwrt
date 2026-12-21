@@ -3,7 +3,7 @@
 [![Build](https://github.com/SahilB69/jidu6j11-openwrt/actions/workflows/build.yml/badge.svg)](https://github.com/SahilB69/jidu6j11-openwrt/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/SahilB69/jidu6j11-openwrt?label=latest%20snapshot)](https://github.com/SahilB69/jidu6j11-openwrt/releases/latest)
 
-Unofficial daily OpenWrt snapshot builds for the Jio Router AX6000 (JIDU6J11, IPQ9554), covering all six SKUs. Each build adds the device support that isn't in official OpenWrt yet, a few extra patches, and a set of useful packages.
+Unofficial daily OpenWrt snapshot builds for the Jio Router AX6000 (JIDU6J11, IPQ9554), covering all six SKUs. Each build starts from upstream OpenWrt `main` (with device support merged via [PR #26498](https://github.com/openwrt/openwrt/pull/26498)) and adds custom Wi-Fi BDFs, extra patches, out-of-the-box `kmods`, and a set of useful packages.
 
 > **Unofficial build.** Not affiliated with Jio or the OpenWrt project. Snapshots are development builds and can break. Flashing firmware can brick your device, so use these images at your own risk.
 
@@ -48,7 +48,7 @@ GitHub also adds a "Source code" archive to every release. It only holds this re
 
 ## What's included
 
-- **OpenWrt `main` with device support merged in.** The Jio AX6000 isn't in official snapshots yet, so each build merges [PR #26498](https://github.com/openwrt/openwrt/pull/26498) on top of the current `main`. This goes away once the PR is merged upstream.
+- **OpenWrt `main` with upstream device support.** Device support for the Jio AX6000 (`JIDU6J11`) is merged in upstream OpenWrt `main` ([PR #26498](https://github.com/openwrt/openwrt/pull/26498)), so each build clones `main` directly.
 - **Custom Wi-Fi board data and driver patches.** Modded board files in `bdf/` (copied into `ipq-wifi`) provide customized regulatory/TX-power calibration, and `patches/ath11k/` adds `ath11k` memory/ring patches (`957`–`959`), non-DFS 5 GHz (`960`), and 2.4 GHz channels 12–13 (`961`) to `mac80211`.
 - **Upstream kernel & Ethernet fixes.** Includes Cortex-A73 erratum 858921 workaround ([PR #27102](https://github.com/openwrt/openwrt/pull/27102)) in `patches/openwrt/`, plus EDMA NAPI budget ([PR #25405](https://github.com/openwrt/openwrt/pull/25405)) and Tx queue race fixes ([PR #27227](https://github.com/openwrt/openwrt/pull/27227)) in `tree/`.
 - **Wi-Fi enabled by default.** `uci-defaults` and `ieee80211` hotplug scripts (`files/`) enable default radios on first boot (including late-probing `ath11k` radios) without overwriting user settings on `sysupgrade`.

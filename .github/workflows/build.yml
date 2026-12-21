@@ -16,7 +16,7 @@ permissions:
 env:
   OPENWRT_REPO: https://github.com/openwrt/openwrt.git
   OPENWRT_BRANCH: main
-  PR_NUMBER: "26498" # upstream PR with the device support; set to "" once merged
+  PR_NUMBER: "" # device support merged upstream in openwrt/openwrt#26498
   TARGET: qualcommbe
   SUBTARGET: ipq95xx
   SKUS: "6111 6411 6611 6711 6811 6911"
