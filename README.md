@@ -42,7 +42,7 @@ GitHub also adds a "Source code" archive to every release. It only holds this re
 ## Installing
 
 - **Already running OpenWrt on this device:** flash the sysupgrade image for your SKU, either in LuCI (System → Backup / Flash Firmware) or with `sysupgrade`. Back up your configuration first, because snapshots can change config formats and old settings may not carry over cleanly.
-- **First install from stock firmware:** see the device-support pull request, [openwrt/openwrt#26498](https://github.com/openwrt/openwrt/pull/26498).
+- **First install from stock firmware:** follow the TFTP + `initramfs` instructions in [openwrt/openwrt#26498](https://github.com/openwrt/openwrt/pull/26498).
 
 <!-- TODO: stock-firmware install procedure -->
 
@@ -57,7 +57,7 @@ GitHub also adds a "Source code" archive to every release. It only holds this re
 ## How the builds work
 
 - The workflow ([`.github/workflows/build.yml`](.github/workflows/build.yml)) runs daily at 02:00 IST (20:30 UTC) and can also be started by hand from the Actions tab. Tick "Build even if nothing changed" to force a build.
-- It first checks whether anything changed: the OpenWrt `main` commit, the device-support PR, or files in this repo. If not, it skips the build, so you only get a new release when there is something new.
+- It first checks whether anything changed: the OpenWrt `main` commit, `PR_NUMBER` (if set), or files in this repo. If not, it skips the build, so you only get a new release when there is something new.
 - All six SKUs are built in a single run and published together.
 - Downloads and compiler output are cached between runs to keep builds fast.
 
@@ -88,19 +88,9 @@ scripts/
 - **After a PR is merged upstream:** clear `PR_NUMBER` (device support) at the top of `build.yml`, otherwise the patch may fail because the change is already there.
 - **Local build:** run `scripts/prepare.sh` (or `VARIANT=minimal scripts/prepare.sh` for the minimal build) on a machine with the OpenWrt build dependencies, then `cd openwrt && make download && make -j$(nproc)`.
 
-## Help get this merged upstream
-
-The device support in these builds is still waiting to be merged into official OpenWrt in [PR #26498](https://github.com/openwrt/openwrt/pull/26498). If you use these images, please take a look at the PR and leave your feedback on the PR page:
-
-- **Review it.** Comments on the code, device tree and commit messages are welcome.
-- **Say if it works for you.** Mention your SKU (6111, 6411, 6611, 6711, 6811 or 6911), the build date, and what you tested.
-- **Report what doesn't work.** Include the SKU, the build date and the steps to reproduce, so the problem can be traced to one variant.
-
-Reports from more SKUs show the maintainers that the support has been tested on more than one variant, which helps the PR get merged.
-
 ## Reporting problems
 
-Problems with these builds (packages, patches, the workflow) belong in this repo's issues. Bugs in OpenWrt itself or in the device support should be reported upstream, in the OpenWrt project or on PR #26498.
+Problems with these builds (packages, patches, the workflow) belong in this repo's issues. Bugs in OpenWrt itself or in upstream device support should be reported in the [OpenWrt project](https://github.com/openwrt/openwrt/issues).
 
 ## Credits
 
