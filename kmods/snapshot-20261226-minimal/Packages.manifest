@@ -1,5 +1,5 @@
 Package: base-files
-Version: 1738~b1a5dd519a
+Version: 1738~1e7005674e
 Depends: busybox, fstools, fwtool, jsonfilter, libc, netifd, openwrt-keyring, procd, procd-seccomp, ubi-utils, ucode, ucode-mod-digest, ucode-mod-fs, usign
 Provides: base-files-any
 Source: feeds/base/base-files
@@ -8444,7 +8444,7 @@ Section: kernel
 URL: https://wireless.wiki.kernel.org/en/users/drivers/mwifiex
 Maintainer: Felix Fietkau <nbd@nbd.name>
 Architecture: aarch64_cortex-a53
-Installed-Size: 421032
+Installed-Size: 421224
 Description: Core kernel module for Marvell 802.11n/802.11ac Wireless cards
 
 Package: kmod-mwifiex-pcie
@@ -15657,7 +15657,7 @@ Installed-Size: 283943
 Description: Utilities for manipulating memory technology devices.
 
 Package: uboot-envtools
-Version: 2026.10-r10
+Version: 2026.10-r11
 Depends: libc
 Provides: uboot-envtools-any
 Source: feeds/base/boot/uboot-tools
